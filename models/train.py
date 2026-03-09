@@ -16,8 +16,8 @@ from sklearn.metrics import classification_report
 import joblib
 
 # Load both datasets
-df1 = pd.read_csv("/Users/beth_mia/Documents/Hofstede_Cultural_analysis_2.0/Data/bert_training_data_Hofstede.csv")
-df2 = pd.read_csv("/Users/beth_mia/Documents/Hofstede_Cultural_analysis_2.0/Data/training_dataset_meyer.csv")
+df1 = pd.read_csv("") #dataset for Hofstede's dimensions
+df2 = pd.read_csv("") #dataset for Meyer's dimensions
 
 # Merge them
 df = pd.concat([df1, df2], ignore_index=True)

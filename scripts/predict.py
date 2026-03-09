@@ -7,13 +7,13 @@ from torch.utils.data import DataLoader, TensorDataset
 
 # === 1. Load dataset ===
 df = pd.read_csv(
-    "/Users/beth_mia/Documents/Hofstede_Cultural_analysis_2.0/Data/Dread_clean.csv",
+    "",
     usecols=[1]
-)
+) # add dataset to predi t
 texts = df.iloc[:, 0].astype(str).tolist()
 
 # === 2. Load model and tokenizer ===
-model_path = "/Users/beth_mia/Documents/Hofstede_Cultural_analysis_2.0/Models"
+model_path = "" #add path to model
 tokenizer = BertTokenizer.from_pretrained(model_path)
 model = BertForSequenceClassification.from_pretrained(model_path)
 model.eval()
@@ -65,7 +65,7 @@ with torch.no_grad():
 
         # Live batch progress
         print(f"Processed batch {i+1}/{len(loader)} ({min((i+1)*loader.batch_size, len(texts))}/{len(texts)} texts)", end="\r")
-print("\n✅ Prediction complete.\n")
+print("\nPrediction complete.\n")
 
 # === 7. Keep dominant pole per dimension and prepare results ===
 dominant_results = []
@@ -121,6 +121,3 @@ pd.DataFrame(flattened_results).to_csv("results/dread_cultural.csv", index=False
 
 # === 9. Save full probability matrix CSV ===
 pd.DataFrame(prob_matrix).to_csv("results/dread_culture_probabilities.csv", index=False)
-
-print("\n✅ Readable dominant poles CSV saved as 'results/dread_cultural.csv'")
-print("✅ Full label probability CSV saved as 'results/dread_culture_probabilities.csv'")
